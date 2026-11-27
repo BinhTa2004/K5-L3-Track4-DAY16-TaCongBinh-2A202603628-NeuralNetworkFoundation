@@ -161,7 +161,7 @@ def main() -> None:
     print("[3/5] Chia train/val (khối 30 ảnh, phân tầng theo lớp)")
     is_val = split_train_val(y)
     ok = check_manifest(y, is_val, out / "MANIFEST.json")
-    print("[4/5] Tính đặc trưng HOG + màu (khoảng 10 giây)")
+    print("[4/5] Tính đặc trưng HOG + màu (khoảng 1–2 phút)")
     t0 = time.time()
     f_tr, f_val = to_features(x[~is_val], x[is_val])
     print(f"      {f_tr.shape[1]} đặc trưng, {time.time() - t0:.0f} giây")
