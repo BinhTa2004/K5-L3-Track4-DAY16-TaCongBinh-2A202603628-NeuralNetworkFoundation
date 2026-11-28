@@ -59,7 +59,7 @@ Hai cách sửa. **MDN** dự đoán một hỗn hợp Gaussian. **Flow** sinh n
 | MLP + MSE (hai nghiệm) | 10,6 cm | 128,6 cm | ❌ lơ lửng giữa hai tư thế |
 | **MDN K=2** | **2,7 cm** | **15,0 cm** | ✅ |
 | Flow, lấy mọi mẫu | 11,0 cm | — | ⚠️ còn mẫu lạc |
-| **Flow, tốt nhất trong 32 mẫu** | **1,2 cm** | **3,7 cm** | ✅ có cả hai tư thế ở 72% số đích |
+| **Flow, tốt nhất trong 32 mẫu** | **1,2 cm** | **3,7 cm** | ✅ 57% số đích có mẫu chạm đích (< 5 cm) ở **cả hai** tư thế |
 
 ---
 
