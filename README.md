@@ -119,6 +119,7 @@ scripts/prepare_data.py      tải ảnh, chia train/val, tính HOG + màu
 check_setup.py     kiểm tra môi trường              data/  nguồn, link, trích dẫn, hướng từng bước
 AGENTS.md          dành cho agent đang giúp bạn     REPORT_TEMPLATE.md  mẫu báo cáo
 Rubric.md          cách chấm điểm và điểm cộng
+docs/ly-thuyet-bo-sung.md    đọc thêm: mạng sâu, khởi tạo, momentum, F1 theo lớp
 ```
 
 ## Dữ liệu
