@@ -70,7 +70,7 @@ def make_predictions(test_images: str | Path = "test_images.npz", sub: str | Pat
 
     Example:
         >>> make_predictions("test_images.npz")
-        Đã ghi submission/predictions.csv (10630 dự đoán)
+        Đã ghi submission/predictions.csv (12630 dự đoán)
     """
     sub = Path(sub)
     net, mean, std, _ = load_model(sub / "model.pt")
