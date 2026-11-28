@@ -59,17 +59,19 @@ Hai cách sửa. **MDN** dự đoán một hỗn hợp Gaussian. **Flow** sinh n
 | MLP + MSE (hai nghiệm) | 10,6 cm | 128,6 cm | ❌ lơ lửng giữa hai tư thế |
 | **MDN K=2** | **2,7 cm** | **15,0 cm** | ✅ |
 | Flow, lấy mọi mẫu | 11,0 cm | — | ⚠️ còn mẫu lạc |
-| **Flow, tốt nhất trong 32 mẫu** | **1,2 cm** | **3,7 cm** | ✅ 57% số đích có mẫu chạm đích (< 5 cm) ở **cả hai** tư thế |
+| **Flow, tốt nhất trong 32 mẫu** | **1,2 cm** | **3,7 cm** | ✅ 89% số đích có mẫu chạm đích (< 5 cm) ở **cả hai** tư thế (tính trên 185/300 đích có cả hai nghiệm trong miền train) |
+
+> **Lưu ý khi đọc bảng.** Đích thử lấy cùng miền với dữ liệu train ($|q_1| \le \pi/2$). Khoảng 40% số đích chỉ có **một** nghiệm nằm trong miền đó, nên trung vị và 95% ở trên trộn hai loại đích. Hiện tượng "MSE lấy trung bình hai tư thế" chỉ xảy ra ở vùng có cả hai nghiệm; ở vùng còn lại, đòi mô hình sinh nghiệm thứ hai là đòi ngoại suy.
 
 ---
 
 ## 🚗 Phần 2: Xe, khi phải chạy nhanh hơn dữ liệu đã thấy
 
-Dữ liệu train chỉ có vận tốc **5–15 m/s**. Bài kiểm tra chạy tới **30 m/s**.
+Mô hình động học (`robot_car_mlp.ipynb`): train với vận tốc **1–10 m/s**, thử tới **20 m/s**.
 
 ![MLP ngoại suy kém](assets/car-mlp-extrapolation.png)
 
-Mô hình **lai** giữ nguyên phương trình xe đạp động lực học và công thức lốp Pacejka. Nó chỉ học **6 số** ($B, C, D$ cho lốp trước và lốp sau):
+Mô hình động lực học có lốp Pacejka (`advanced_mdn_hybrid.ipynb`, Bài B): train **5–15 m/s**, thử tới **30 m/s**. Mô hình **lai** giữ nguyên phương trình xe đạp động lực học và công thức lốp Pacejka. Nó chỉ học **6 số** ($B, C, D$ cho lốp trước và lốp sau):
 
 ![Pacejka lai vs MLP](assets/car-pacejka-hybrid.png)
 
