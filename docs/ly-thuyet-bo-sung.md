@@ -4,11 +4,11 @@ Tài liệu đọc thêm cho Chặng 2b (thí nghiệm M) và phần đánh giá
 
 ## 1. Đạo hàm của hàm kích hoạt quyết định gradient đi được bao xa
 
-Khi lan truyền ngược, gradient ở lớp đầu là tích của nhiều thừa số, mỗi lớp góp một thừa số dạng `W · f'(z)`. Vì vậy nếu `f'` luôn nhỏ hơn 1, gradient co lại theo cấp số nhân khi mạng sâu thêm.
+Khi lan truyền ngược, gradient ở lớp đầu là tích của nhiều thừa số, mỗi lớp góp một thừa số dạng `W · f'(z)`. Nếu tích `W · f'(z)` của mỗi lớp nhỏ hơn 1 (nói chính xác: Jacobian từng lớp co lại), gradient co theo cấp số nhân khi mạng sâu thêm. Đạo hàm `f'` nhỏ đẩy về phía đó, còn trọng số lớn có thể bù lại, thậm chí làm gradient **nổ** (ví dụ W = 8 tại z = 0 với sigmoid cho 8 × 0,25 = 2 mỗi lớp).
 
 | Hàm | Đạo hàm lớn nhất | Ghi chú |
 |---|---|---|
-| sigmoid | 0,25 (tại z = 0) | Sau 6 lớp: 0,25⁶ ≈ 2,4·10⁻⁴, chưa tính phần bão hoà còn làm nhỏ hơn |
+| sigmoid | 0,25 (tại z = 0) | Riêng phần đạo hàm sau 6 lớp: 0,25⁶ ≈ 2,4·10⁻⁴; gradient thật còn tuỳ trọng số |
 | tanh | 1 (tại z = 0) | Tâm 0, đỡ hơn sigmoid nhưng vẫn bão hoà khi \|z\| lớn |
 | ReLU | 1 (z > 0), 0 (z < 0) | Không co gradient ở nửa dương; nơ-ron có thể "chết" nếu luôn nhận z < 0 |
 
@@ -102,7 +102,7 @@ Mô hình tốt của labkit (1 lớp ẩn 512, chuẩn hoá, momentum 0,9, 20 e
 | 37 | Go straight or left | 1,00 | 0,57 | 0,72 |
 | 21 | Double curve | 0,85 | 0,77 | 0,81 |
 
-Bốn trên năm lớp yếu nhất là biển chỉ hướng, chỉ khác nhau ở chiều mũi tên. Đặc trưng HOG cộng màu khó tách những biển này.
+Ba trong năm lớp yếu nhất (40, 34, 37) là biển hiệu lệnh chỉ hướng, chỉ khác nhau ở chiều mũi tên; hai lớp còn lại (19, 21) là biển cảnh báo đường cong. Giả thuyết: đặc trưng HOG cộng màu khó tách mũi tên và đường cong khác chiều. Bảng F1 chưa chứng minh điều này; mở `L.viz.confusions` xem các lớp đó có thật sự bị nhầm sang nhau không.
 
 Recall thấp nghĩa là mô hình **bỏ sót**. Với biển báo giao thông, bỏ sót thường nguy hiểm hơn báo nhầm: biển STOP (lớp 14) ở đây có recall 0,99, nhưng đó là điều cần kiểm tra, không được giả định. `L.viz.confusions` cho biết mỗi lớp yếu bị nhầm sang lớp nào.
 
