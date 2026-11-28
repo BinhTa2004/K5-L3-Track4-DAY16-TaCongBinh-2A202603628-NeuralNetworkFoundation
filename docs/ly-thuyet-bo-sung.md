@@ -61,7 +61,7 @@ labkit không cho đổi cách khởi tạo, nên phần này chỉ để quan s
 
 ## 3. Nơ-ron ReLU "chết"
 
-Một nơ-ron ReLU chết khi đầu vào của nó âm với mọi mẫu. Lúc đó gradient đi qua nó bằng 0 và nó không bao giờ hồi lại. Thường gặp khi learning rate quá lớn hoặc khởi tạo xấu (Lu và cộng sự, 2019).
+Một nơ-ron ReLU "chết" khi đầu vào của nó âm với mọi mẫu. Lúc đó gradient hiện tại đi qua nó bằng 0, nên tự nó không có tín hiệu để thoát ra và thường kẹt luôn. Nó chỉ có thể hồi lại nhờ yếu tố bên ngoài, ví dụ các lớp phía trước thay đổi làm đầu vào của nó đổi dấu, hoặc quán tính momentum còn dư đẩy trọng số đi tiếp. Thường gặp khi learning rate quá lớn hoặc khởi tạo xấu (Lu và cộng sự, 2019).
 
 Chúng tôi đã thử đo trên labkit, mạng (256, 256) với lr 0,01 · 0,1 · 0,3:
 
