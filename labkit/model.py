@@ -133,7 +133,7 @@ def load_model(path: str | Path) -> tuple[torch.nn.Sequential, np.ndarray | None
     """
     if TorchVersion(str(torch.__version__)) < "2.6.0":
         raise RuntimeError("Cần PyTorch 2.6 trở lên để nạp model.pt.")
-    ck = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    ck = torch.load(path, map_location="cpu", weights_only=True)
     if ck.get("format_version") != CHECKPOINT_FORMAT_VERSION:
         raise ValueError("Định dạng checkpoint đã cũ. Xuất lại model.pt bằng labkit mới.")
     m = ck["meta"]
