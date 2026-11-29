@@ -110,6 +110,8 @@ submission/predictions.csv     dự đoán trên tập test không nhãn (coach 
 REPORT.md                      1 trang, theo REPORT_TEMPLATE.md
 ```
 
+Dùng PyTorch **2.6 trở lên** để lưu và nạp định dạng checkpoint của lab. Nếu đã tạo `model.pt` bằng bản starter cũ, chạy lại ô `L.save_submission(...)` và `L.make_predictions(...)` với labkit mới trước khi nộp.
+
 ## Bản đồ repo
 
 ```text

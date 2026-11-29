@@ -5,7 +5,7 @@
 ## Điều kiện để được chấm
 
 > [!IMPORTANT]
-> Bài chỉ được chấm khi **nộp được**: accuracy **val > 90%** (`save_submission` tự kiểm), có `model.pt` + `predictions.csv` + `runs.csv` + `REPORT.md`, **tái lập được** từ mã số + mã phiên, và **không** có dấu hiệu dùng chung trọng số với bạn khác. Chưa đạt thì tiếp tục tinh chỉnh rồi nộp khi đạt (trong thời hạn coach đặt). Không nộp được thì phần độ chính xác và điểm cộng là 0.
+> Bài chỉ được chấm khi **nộp được**: accuracy **val > 90%** (`save_submission` tự kiểm), có `model.pt`, `config.json`, `predictions.csv`, `runs.csv`, `REPORT.md` và `starter.ipynb` đã chạy, giữ output. Bài phải **tái lập được** từ mã số + mã phiên và **không** có dấu hiệu dùng chung trọng số với bạn khác. Chưa đạt thì tiếp tục tinh chỉnh rồi nộp khi đạt (trong thời hạn coach đặt). Không nộp được thì phần độ chính xác và điểm cộng là 0.
 
 ## Điểm cơ bản (100)
 

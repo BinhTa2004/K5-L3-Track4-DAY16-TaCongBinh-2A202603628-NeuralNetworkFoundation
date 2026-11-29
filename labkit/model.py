@@ -7,12 +7,15 @@ from typing import Any
 
 import numpy as np
 import torch
+from torch.torch_version import TorchVersion
 
 from .data import N_CLASSES
 
 ACTIVATIONS: dict[str, type[torch.nn.Module]] = {
     "relu": torch.nn.ReLU, "tanh": torch.nn.Tanh, "sigmoid": torch.nn.Sigmoid,
 }
+MAX_PARAMS = 2_000_000
+CHECKPOINT_FORMAT_VERSION = 2
 
 
 def build_net(in_dim: int, hidden: tuple[int, ...], dropout: float = 0.0, activation: str = "relu",
@@ -125,11 +128,31 @@ def load_model(path: str | Path) -> tuple[torch.nn.Sequential, np.ndarray | None
 
     Raises:
         FileNotFoundError: nếu file không tồn tại.
+        ValueError: nếu kiến trúc hoặc dữ liệu chuẩn hoá không hợp lệ.
+        RuntimeError: nếu PyTorch cũ hơn 2.6 hoặc checkpoint không nạp được.
     """
-    ck = torch.load(path, map_location="cpu", weights_only=False)
+    if TorchVersion(str(torch.__version__)) < "2.6.0":
+        raise RuntimeError("Cần PyTorch 2.6 trở lên để nạp model.pt.")
+    ck = torch.load(path, map_location="cpu", weights_only=True)
+    if ck.get("format_version") != CHECKPOINT_FORMAT_VERSION:
+        raise ValueError("Định dạng checkpoint đã cũ. Xuất lại model.pt bằng labkit mới.")
     m = ck["meta"]
-    net = build_net(m["in_dim"], tuple(m["config"]["hidden"]), m["config"]["dropout"],
-                    m["config"].get("activation", "relu"), m["n_classes"])
+    cfg = m["config"]
+    sizes = (m["in_dim"], *cfg["hidden"], m["n_classes"])
+    if any(type(size) is not int or size <= 0 for size in sizes):
+        raise ValueError("Kích thước các lớp phải là số nguyên dương.")
+    if sum((inputs + 1) * outputs for inputs, outputs in zip(sizes, sizes[1:])) > MAX_PARAMS:
+        raise ValueError("Mô hình vượt giới hạn 2 triệu tham số.")
+    mean, std = ck["mean"], ck["std"]
+    if mean is not None or std is not None:
+        if any(not isinstance(v, torch.Tensor) or v.shape != (sizes[0],)
+               or v.dtype != torch.float32 or not torch.isfinite(v).all() for v in (mean, std)):
+            raise ValueError("mean/std phải là hai tensor float32 hữu hạn, khớp số đặc trưng.")
+        if not (std > 0).all():
+            raise ValueError("std phải dương.")
+        mean, std = mean.numpy(), std.numpy()
+    net = build_net(sizes[0], tuple(cfg["hidden"]), cfg["dropout"],
+                    cfg.get("activation", "relu"), sizes[-1])
     net.load_state_dict(ck["state_dict"])
     net.eval()
-    return net, ck["mean"], ck["std"], m
+    return net, mean, std, m
