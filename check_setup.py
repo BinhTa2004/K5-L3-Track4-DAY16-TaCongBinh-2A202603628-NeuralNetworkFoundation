@@ -30,18 +30,26 @@ def kiem(ten: str, ok: bool, goi_y: str = "") -> bool:
     return ok
 
 
+THU_VIEN = [("numpy", "numpy"), ("torch", "torch"), ("skimage", "scikit-image"), ("matplotlib", "matplotlib"),
+            ("pandas", "pandas"), ("pyarrow", "pyarrow"), ("PIL", "pillow"), ("jupyterlab", "jupyterlab")]
+
+
+def co_thu_vien(mod: str) -> bool:
+    """True nếu nhập được thư viện ``mod``."""
+    try:
+        importlib.import_module(mod)
+    except ImportError:
+        return False
+    return True
+
+
 def main() -> None:
     """Chạy các kiểm tra và thoát với mã 1 nếu có mục thiếu."""
     print("Kiểm tra môi trường Day 16 · Buổi 1 Track 4")
     tot = kiem(f"Python {sys.version_info.major}.{sys.version_info.minor} (cần 3.10+)", sys.version_info >= (3, 10),
                "cài Python 3.10 trở lên")
-    for mod, pip in [("numpy", "numpy"), ("torch", "torch"), ("skimage", "scikit-image"), ("matplotlib", "matplotlib"),
-                     ("pandas", "pandas"), ("pyarrow", "pyarrow"), ("PIL", "pillow"), ("jupyterlab", "jupyterlab")]:
-        try:
-            importlib.import_module(mod)
-            tot &= kiem(f"thư viện {mod}", True)
-        except ImportError:
-            tot &= kiem(f"thư viện {mod}", False, f"pip install {pip}   (hoặc: pip install -r requirements.txt)")
+    for mod, pip in THU_VIEN:
+        tot &= kiem(f"thư viện {mod}", co_thu_vien(mod), f"pip install {pip}   (hoặc: pip install -r requirements.txt)")
     if not tot:
         sys.exit("Còn thiếu: cài xong rồi chạy lại.")
     import torch

@@ -19,7 +19,9 @@ class CheckSetupTest(unittest.TestCase):
             (root / "data").mkdir()
             for name in ("features.npz", "images.npz"):
                 (root / "data" / name).touch()
-            with patch.object(check_setup, "ROOT", root), patch.object(labkit, "load_data"), \
+            # Giả lập đủ thư viện để test không phụ thuộc máy (vd. thiếu jupyterlab).
+            with patch.object(check_setup, "ROOT", root), patch.object(check_setup, "co_thu_vien", return_value=True), \
+                    patch.object(labkit, "load_data"), \
                     patch.object(labkit, "set_log"), patch.object(labkit, "set_student"), \
                     patch.object(labkit, "run", return_value=result), contextlib.redirect_stdout(output):
                 if expected_exit:
