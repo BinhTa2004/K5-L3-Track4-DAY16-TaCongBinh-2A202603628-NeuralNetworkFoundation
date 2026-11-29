@@ -4,10 +4,12 @@ Mỗi học viên nộp repo của mình trên GitHub. Xem [rubric](Rubric.md) �
 
 ## Tên repo
 
-- Level 3 dùng `K5-L3-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
-- Level 4 dùng `K5-L4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
+- Level 3 dùng `K5-L3-Track4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
+- Level 4 dùng `K5-L4-Track4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
 
-Thay `HoVaTen` và `MSSV` bằng thông tin của bạn. Viết tên không dấu, không khoảng trắng. Đây là cách áp dụng mẫu repo nộp cá nhân trong [quy định chung AI20K](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
+Thay `HoVaTen` và `MSSV` bằng thông tin của bạn. Viết họ tên không dấu, không khoảng trắng. Mẫu dùng quy ước nộp cá nhân của AI20K và thêm `Track4` để nhận diện track.
+
+Ví dụ `K5-L3-Track4-DAY16-NguyenVanAn-20241234-NeuralNetworkFoundation`. Xem [quy định chung AI20K](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
 
 ## Tệp cần nộp
 

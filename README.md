@@ -112,7 +112,7 @@ flowchart LR
 
 ## Nộp bài
 
-Xem [hướng dẫn nộp Day 16](SUBMISSION.md) để đặt tên repo theo Level, kiểm đủ tệp, đẩy lên GitHub và gửi link trước hạn.
+Xem [hướng dẫn nộp Day 16](SUBMISSION.md) để đặt tên repo theo Level và Track4, kiểm đủ tệp, đẩy lên GitHub và gửi link trước hạn.
 
 ## Bản đồ repo
 
