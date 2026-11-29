@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ import torch
 
 from . import __version__
 from .features import extract_features
-from .model import load_model, predict_array
+from .model import CHECKPOINT_FORMAT_VERSION, load_model, predict_array
 from .train import Run, current_data, current_student
 
 VAL_GATE = 90.0                      # chỉ nộp khi accuracy val > 90%
@@ -47,9 +48,11 @@ def save_submission(r: Run, out: str | Path = SUBMISSION_DIR) -> Path:
     cfg = {k: (list(v) if isinstance(v, tuple) else v) for k, v in r.config.items()}
     meta = dict(student_id=cur["student_id"], session_tag=cur["session_tag"], seed=r.seed, seed_offset=r.seed_offset,
                 init_hash=r.init_hash, val_acc=round(val, 2), config=cfg, in_dim=int(data.Ftr.shape[1]),
-                n_classes=int(r.net[-1].out_features), torch=torch.__version__, labkit=__version__, tag=r.tag)
-    torch.save(dict(state_dict=r.net.state_dict(), mean=r.mean, std=r.std, meta=meta), out / "model.pt")
-    import json
+                n_classes=int(r.net[-1].out_features), torch=str(torch.__version__), labkit=__version__, tag=r.tag)
+    mean = None if r.mean is None else torch.from_numpy(r.mean)
+    std = None if r.std is None else torch.from_numpy(r.std)
+    torch.save(dict(format_version=CHECKPOINT_FORMAT_VERSION, state_dict=r.net.state_dict(),
+                    mean=mean, std=std, meta=meta), out / "model.pt")
     (out / "config.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Đã lưu {out / 'model.pt'} (val {val:.2f}%). Tiếp: make_predictions() khi coach phát tập test.")
     return out / "model.pt"
