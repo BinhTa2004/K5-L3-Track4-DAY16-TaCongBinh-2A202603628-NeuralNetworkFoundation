@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="Neural Network Foundation · Lab Ngày 1" width="100%">
+  <img src="docs/assets/hero.svg" alt="Neural Network Foundation · Day 16 · Buổi 1 Track 4" width="100%">
 </p>
 
 <p align="center">
@@ -7,12 +7,14 @@
   <img alt="PyTorch CPU" src="https://img.shields.io/badge/PyTorch-CPU%20only-c83538?style=flat-square">
   <img alt="Lab" src="https://img.shields.io/badge/lab-120%20ph%C3%BAt-1a3355?style=flat-square">
   <img alt="Dataset" src="https://img.shields.io/badge/data-GTSRB%2043%20l%E1%BB%9Bp-2f8f5b?style=flat-square">
-  <img alt="Track" src="https://img.shields.io/badge/AI20K-Track%204%20%C2%B7%20Day%201-667085?style=flat-square">
+  <img alt="Track" src="https://img.shields.io/badge/AI20K-K5%20%C2%B7%20Day%2016%20%C2%B7%20Track%204-667085?style=flat-square">
 </p>
 
 <h3 align="center">Dạy một mạng nơ-ron nhận 43 loại biển báo.<br>Rồi học cách <em>nhìn</em> nó học: đúng ở đâu, sai ở đâu, vì sao.</h3>
 
 ---
+
+**Day 16 · Buổi 1 Track 4 · Bài nộp cá nhân.** Xem [hướng dẫn nộp bài](SUBMISSION.md).
 
 Xe tự hành phải biết ngay đó là biển STOP hay giới hạn tốc độ. Trong 120 phút bạn huấn luyện một **MLP** nhận biển báo **ngay trên laptop (CPU)**, vặn từng núm (learning rate, momentum, optimizer, batch, dropout…) và đọc ra điều chúng làm với đường cong loss, với từng ảnh đoán đúng/sai, với gradient của từng lớp.
 
@@ -41,22 +43,32 @@ Mỗi hình dưới đây là **một dòng lệnh** (`L.viz.…`). Xem `example
 </tr>
 </table>
 
-## Bắt đầu: 3 lệnh, làm **trước buổi học**
+## Chuẩn bị trước buổi học
 
-```bash
-pip install -r requirements.txt          # 1. cài thư viện (PyTorch bản CPU)
-python scripts/prepare_data.py           # 2. tải ảnh (~224 MB), chia train/val, tính HOG
-python check_setup.py                    # 3. kiểm tra: in "Sẵn sàng" là xong
+Dùng Python **3.10 trở lên** và chạy các lệnh từ thư mục gốc của repo. Bước chuẩn bị dữ liệu tải khoảng 224 MB.
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/prepare_data.py
+.\.venv\Scripts\python.exe check_setup.py
 ```
 
-Rồi mở notebook:
+**macOS / Linux**
 
 ```bash
-jupyter lab starter.ipynb
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python scripts/prepare_data.py
+.venv/bin/python check_setup.py
 ```
 
 > [!TIP]
-> Linux muốn bản PyTorch CPU nhẹ: chạy trước `pip install torch --index-url https://download.pytorch.org/whl/cpu`. Bước 2 cần mạng và mất vài phút (chủ yếu để tải); làm ở nhà, đừng đợi tới giờ lab.
+> Trên Linux, để cài bản PyTorch CPU, chạy `.venv/bin/python -m pip install "torch>=2.6" --index-url https://download.pytorch.org/whl/cpu` trước khi cài `requirements.txt`.
+
+Khi thấy “Sẵn sàng”, mở `starter.ipynb` bằng JupyterLab trong môi trường ảo. Trên Windows chạy `.\.venv\Scripts\python.exe -m jupyterlab starter.ipynb`. Trên macOS hoặc Linux chạy `.venv/bin/python -m jupyterlab starter.ipynb`.
 
 ## Luồng của buổi lab
 
@@ -68,7 +80,7 @@ flowchart LR
     D --> E["C → H<br/>đoán trước, chạy,<br/>quan sát"]
     E --> T["Tinh chỉnh<br/>val &gt; 90% để nộp"]
     T --> S["Phút 80<br/>coach phát test<br/>→ predictions.csv"]
-    S --> R["Trình bày<br/>3 hình × 5 phút"]
+    S --> R["Trình bày<br/>4 nhóm × 5 phút<br/>3 hình mỗi nhóm"]
 ```
 
 | Thí nghiệm | Bạn đổi gì | Hiện tượng cần tìm trên hình |
@@ -77,8 +89,8 @@ flowchart LR
 | **B** | chuẩn hoá đầu vào | thang đo đầu vào ảnh hưởng thế nào tới tốc độ học |
 | **C** | momentum | đường loss mượt và dốc hơn |
 | **D** | learning rate (thang log) | quá nhỏ: underfit · vùng tốt · quá lớn: **phân kỳ, gradient nổ** |
-| **E** | optimizer (SGD, Adam, AdamW, RMSProp) | mỗi optimizer một vùng lr riêng |
-| **F** | batch size | nhiễu của đường cong, thời gian chạy |
+| **E** | optimizer (SGD, Adam, AdamW, RMSProp), giữ lr khi so sánh đầu tiên | tác động của optimizer, sau đó dò lr riêng cho optimizer đã chọn |
+| **F, F-lr** | F đổi batch size, F-lr giữ batch size và dò lr | tác động riêng của batch size và val tốt nhất sau khi dò lr |
 | **G** | độ rộng, độ sâu, **hàm kích hoạt** | dung lượng mô hình; sigmoid sâu → **gradient biến mất** |
 | **H** | số epoch | **overfit**: train tốt lên, val dừng hoặc xấu đi |
 | **I, J** | dropout, weight decay | khoảng cách train–val thu hẹp |
@@ -87,7 +99,7 @@ flowchart LR
 ## Luật chơi
 
 > [!IMPORTANT]
-> - Mỗi lần chỉ đổi **một** thứ. Trước mỗi lần chạy gọi `L.predict(...)` để **đoán trước** accuracy val và ghi lý do (có dấu thời gian trong `runs.csv`).
+> - Mỗi thí nghiệm chỉ đổi **một** tham số so với lượt tham chiếu đã chạy. Gọi `L.predict(...)` trước mỗi lần chạy, kể cả `final`, và ghi lượt tham chiếu cùng lý do trong `runs.csv`.
 > - Chỉ dùng `val` để chọn cấu hình. Không huấn luyện hay chọn tham số trên ảnh test.
 > - **Seed lấy từ mã số + mã phiên.** Coach đưa *mã phiên* ở **đầu buổi lab** (không công bố trước). Không đổi seed ở bản nộp.
 > - **Chỉ nộp khi accuracy val > 90%.** `save_submission` từ chối nếu chưa đạt; tiếp tục tinh chỉnh rồi nộp sau.
@@ -100,17 +112,7 @@ flowchart LR
 
 ## Nộp bài
 
-Đẩy lên repo `K5-T4-D1-<mã số>` của bạn:
-
-```text
-starter.ipynb  (đã chạy, giữ output)      runs.csv  (do labkit tự ghi, không sửa tay)
-submission/model.pt            trọng số tốt nhất (+ mean/std)
-submission/config.json         mã số, seed, cấu hình
-submission/predictions.csv     dự đoán trên tập test không nhãn (coach phát ở phút 80)
-REPORT.md                      1 trang, theo REPORT_TEMPLATE.md
-```
-
-Dùng PyTorch **2.6 trở lên** để lưu và nạp định dạng checkpoint của lab. Nếu đã tạo `model.pt` bằng bản starter cũ, chạy lại ô `L.save_submission(...)` và `L.make_predictions(...)` với labkit mới trước khi nộp.
+Xem [hướng dẫn nộp Day 16](SUBMISSION.md) để đặt tên repo theo mẫu `K5-L3-Track4-DAY16-…`, kiểm đủ tệp, đẩy lên GitHub và gửi link trước hạn.
 
 ## Bản đồ repo
 
@@ -142,6 +144,10 @@ docs/ly-thuyet-bo-sung.md    đọc thêm: mạng sâu, khởi tạo, momentum, 
 | chạy rất lâu | CPU yếu, batch nhỏ, nhiều epoch | batch 128–512, giảm epoch |
 
 </details>
+
+## Góp ý bài lab (30 giây)
+
+Mở [form góp ý K5](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform?usp=publish-editor) và chọn **Day 16** của Level bạn học khi lựa chọn đó xuất hiện. Nếu form chưa có Day 16, đợi Key Coach thông báo đã cập nhật.
 
 ## Ghi công
 

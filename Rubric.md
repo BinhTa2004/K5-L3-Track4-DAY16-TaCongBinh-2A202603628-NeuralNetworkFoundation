@@ -1,4 +1,4 @@
-# Rubric · Lab Ngày 1
+# Rubric · Day 16 · Buổi 1 Track 4
 
 Điểm gồm **100 điểm cơ bản** và tối đa **+10 điểm cộng** (tổng tối đa 110). Bài chấm cả **kết quả** lẫn **cách bạn làm ra kết quả**: một agent quét lưới tham số cho ra con số đẹp, nhưng không tự lấy được điểm đoán trước, giải thích và bảo vệ miệng.
 
@@ -21,9 +21,11 @@
 
 | Mục | Điểm | Cách đạt |
 |---|---:|---|
-| Có dự đoán **trước** mỗi lần chạy | 10 | `L.predict(...)` trước mỗi `L.run(...)`; điểm = 10 × (tỉ lệ lần chạy có dự đoán) |
+| Có dự đoán **trước** mỗi lần chạy | 10 | `L.predict(...)` trước mỗi `L.run(...)` được ghi vào `runs.csv`, kể cả `final`. Điểm = 10 × tỉ lệ lượt có dự đoán. |
 | Dự đoán sát kết quả | 5 | sai số trung bình giữa dự đoán và val thật: ≤ 3 điểm % → 5; ≤ 6 → 3; ≤ 10 → 1; hơn thế → 0 |
-| Mỗi lần chỉ đổi **một** thứ, không chạy bừa | 5 | coach đọc `runs.csv`: hầu hết lần chạy đổi một thứ → 5; thỉnh thoảng đổi nhiều thứ → 3; thường xuyên → 0 |
+| Thay đổi **một** tham số mỗi thí nghiệm | 5 | Coach đối chiếu cấu hình với lượt tham chiếu đã ghi. Hầu hết thí nghiệm chỉ đổi một tham số → 5, thỉnh thoảng đổi nhiều tham số → 3, thường xuyên → 0. |
+
+Ghi lượt tham chiếu trong lý do của `L.predict` và trong bảng thí nghiệm. Coach đánh giá theo lượt được ghi, có thể là một lượt chạy trước đó. Ở E, đổi optimizer ở cùng learning rate rồi dò learning rate ở lượt riêng nếu cần. Ở F, đổi batch size trước, sau đó giữ batch size khi dò learning rate qua F-lr. Ở K, chỉ đổi `scheduler`. Thử `input_noise` hoặc `label_smoothing` ở lượt L riêng. A là lượt khởi điểm. `final` chạy lại cấu hình đã chọn và được tính điểm dự đoán như các lượt khác.
 
 ### Chẩn đoán và giải thích (20)
 
