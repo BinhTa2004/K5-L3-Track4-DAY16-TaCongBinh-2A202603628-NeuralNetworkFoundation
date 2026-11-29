@@ -32,11 +32,11 @@ def kiem(ten: str, ok: bool, goi_y: str = "") -> bool:
 
 def main() -> None:
     """Chạy các kiểm tra và thoát với mã 1 nếu có mục thiếu."""
-    print("Kiểm tra môi trường Lab Ngày 1")
+    print("Kiểm tra môi trường Day 16 · Buổi 1 Track 4")
     tot = kiem(f"Python {sys.version_info.major}.{sys.version_info.minor} (cần 3.10+)", sys.version_info >= (3, 10),
                "cài Python 3.10 trở lên")
     for mod, pip in [("numpy", "numpy"), ("torch", "torch"), ("skimage", "scikit-image"), ("matplotlib", "matplotlib"),
-                     ("pandas", "pandas pyarrow"), ("PIL", "pillow"), ("jupyterlab", "jupyterlab")]:
+                     ("pandas", "pandas"), ("pyarrow", "pyarrow"), ("PIL", "pillow"), ("jupyterlab", "jupyterlab")]:
         try:
             importlib.import_module(mod)
             tot &= kiem(f"thư viện {mod}", True)
@@ -45,6 +45,12 @@ def main() -> None:
     if not tot:
         sys.exit("Còn thiếu: cài xong rồi chạy lại.")
     import torch
+    from torch.torch_version import TorchVersion
+
+    if not kiem(f"PyTorch {torch.__version__} (cần 2.6 trở lên)",
+                TorchVersion(str(torch.__version__)) >= "2.6.0",
+                "chạy: python -m pip install -r requirements.txt"):
+        sys.exit(1)
     print(f"  torch {torch.__version__}, {torch.get_num_threads()} luồng CPU")
     data_ok = (ROOT / "data" / "features.npz").exists() and (ROOT / "data" / "images.npz").exists()
     if not kiem("dữ liệu (data/features.npz, data/images.npz)", data_ok, "chạy: python scripts/prepare_data.py"):
@@ -54,8 +60,11 @@ def main() -> None:
     L.set_log(None)
     L.set_student("CHECK", "CHECK")
     r = L.run({**L.CONFIG_A, "normalize": True, "momentum": 0.9, "epochs": 3}, "check", data=data, quiet=True)
-    kiem(f"huấn luyện thử 3 epoch: val {r.val_acc:.1f}% trong {r.seconds:.0f} giây", r.val_acc > 50,
-         "val quá thấp: chạy lại prepare_data.py")
+    reason = "lượt chạy đã phân kỳ" if r.diverged else "val cần vượt 50%"
+    if not kiem(f"huấn luyện thử 3 epoch: val {r.val_acc:.1f}% trong {r.seconds:.0f} giây",
+                not r.diverged and r.val_acc > 50,
+                f"{reason}. Chạy lại python scripts/prepare_data.py rồi kiểm tra lại."):
+        sys.exit(1)
     print("Sẵn sàng. Mở: jupyter lab starter.ipynb")
 
 

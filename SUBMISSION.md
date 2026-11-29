@@ -1,0 +1,41 @@
+# Nộp bài Day 16 · Buổi 1 Track 4
+
+Mỗi học viên nộp repo của mình trên GitHub. Xem [rubric](Rubric.md) để biết điều kiện chấm.
+
+## Tên repo
+
+- Level 3 dùng `K5-L3-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
+- Level 4 dùng `K5-L4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
+
+Thay `HoVaTen` và `MSSV` bằng thông tin của bạn. Viết tên không dấu, không khoảng trắng. Đây là cách áp dụng mẫu repo nộp cá nhân trong [quy định chung AI20K](https://docs.google.com/document/d/1B8_fm3z2rF3puF3ehDucY5ZThoDqWEu2QV7tPaaq13g/edit).
+
+## Tệp cần nộp
+
+| Tệp | Cách chuẩn bị |
+|---|---|
+| `starter.ipynb` | Chạy các ô đã làm, lưu notebook cùng output. |
+| `runs.csv` | Dùng file labkit ghi tự động. Dòng `final` phải có dự đoán. |
+| `submission/model.pt` | Chạy lại cấu hình đã chọn với `seed_offset=0` và lưu bằng `L.save_submission()` khi val vượt 90%. |
+| `submission/config.json` | Lấy từ cùng lần gọi `L.save_submission()`. |
+| `submission/predictions.csv` | Đặt `test_images.npz` do coach phát ở thư mục repo, rồi chạy `L.make_predictions("test_images.npz")`. |
+| `REPORT.md` | Sao chép [mẫu báo cáo](REPORT_TEMPLATE.md), điền kết quả và lưu ở gốc repo. |
+
+Dùng PyTorch **2.6 trở lên**. Nếu đã tạo `model.pt` bằng starter cũ, xuất lại checkpoint bằng labkit mới rồi tạo lại `predictions.csv`.
+
+## Kiểm tra, đẩy và gửi link
+
+1. Kiểm tra `git remote -v` trỏ tới repo của bạn. Mở notebook để xác nhận output đã lưu, mở `runs.csv` để kiểm tra dòng `final` và xác nhận `predictions.csv` có cột `index,label`.
+2. Từ gốc repo, stage và đẩy đúng sáu tệp sau. Giữ `test_images.npz` và dữ liệu GTSRB ở máy của bạn.
+
+   ```bash
+   git add -- starter.ipynb runs.csv submission/model.pt submission/config.json submission/predictions.csv REPORT.md
+   git diff --cached --name-only
+   git commit -m "Nộp lab Day 16"
+   git push -u origin HEAD
+   ```
+
+3. Mở repo trên GitHub để kiểm đủ tệp đã lên. Gửi URL repo vào kênh nhận bài Day 16 do Key Coach thông báo cho đúng Level. Nếu repo riêng tư, làm theo hướng dẫn cấp quyền xem bài của lớp.
+
+## Hạn nộp
+
+Hạn mặc định là **23:59 ngày làm lab, giờ Việt Nam (ICT, UTC+7)**. Nếu Key Coach thông báo hạn riêng, dùng mốc của lớp.
