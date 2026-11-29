@@ -4,8 +4,7 @@ Mỗi học viên nộp repo của mình trên GitHub. Xem [rubric](Rubric.md) �
 
 ## Tên repo
 
-- Level 3 dùng `K5-L3-Track4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
-- Level 4 dùng `K5-L4-Track4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
+Dùng mẫu `K5-L3-Track4-DAY16-HoVaTen-MSSV-NeuralNetworkFoundation`.
 
 Thay `HoVaTen` và `MSSV` bằng thông tin của bạn. Viết họ tên không dấu, không khoảng trắng. Mẫu dùng quy ước nộp cá nhân của AI20K và thêm `Track4` để nhận diện track.
 
@@ -36,7 +35,7 @@ Dùng PyTorch **2.6 trở lên**. Nếu đã tạo `model.pt` bằng starter cũ
    git push -u origin HEAD
    ```
 
-3. Mở repo trên GitHub để kiểm đủ tệp đã lên. Gửi URL repo vào kênh nhận bài Day 16 do Key Coach thông báo cho đúng Level. Nếu repo riêng tư, làm theo hướng dẫn cấp quyền xem bài của lớp.
+3. Mở repo trên GitHub để kiểm đủ tệp đã lên. Gửi URL repo vào kênh nhận bài Day 16 do Key Coach thông báo cho lớp. Nếu repo riêng tư, làm theo hướng dẫn cấp quyền xem bài của lớp.
 
 ## Hạn nộp
 
