@@ -1,6 +1,6 @@
 # Báo cáo Day 16 · Neural Network Foundation
 
-**Học viên:** TaCongBinh · **Mã số:** 2A202603628 · **Seed:** 836654663 · **Mã phiên đã băm:** 351b05ab.
+**Mã số:** 2A202603628   **Seed (in từ set_student):** 836654663
 
 ## 0. Kết quả
 
