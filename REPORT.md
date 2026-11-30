@@ -39,9 +39,11 @@ HOG có mean các cột **0,019–0,318**, std **0,047–0,205**; màu có mean 
 
 ### 2b. Ba hình trình chiếu
 
-1. **[A — underfit](docs/assets/student/A-underfit.png):** train/val còn thấp, loss còn giảm; chuẩn hoá được kiểm tra riêng bằng B.
-2. **[E — overfit / lỗi quá tự tin](docs/assets/student/E-overfit.png):** train 99,33%, val 87,75%; val loss tăng hơn 6 lần. Nếu thử tiếp, chỉ đổi lr từ E; chưa kết luận Adam kém nói chung.
-3. **[M-sigmoid — gradient biến mất](docs/assets/student/M-sigmoid-gradients.png):** gradient đầu/cuối 6,18×10⁻⁵, val 5,43%; cùng kiến trúc, ReLU đạt 80,36% và tanh 85,79%.
+Ba hình được nhúng trực tiếp trong mục **Trình chiếu** của [starter.ipynb](starter.ipynb), cùng các output đã chạy.
+
+1. **A — underfit:** train/val còn thấp, loss còn giảm; chuẩn hoá được kiểm tra riêng bằng B.
+2. **E — overfit / lỗi quá tự tin:** train 99,33%, val 87,75%; val loss tăng hơn 6 lần. Nếu thử tiếp, chỉ đổi lr từ E; chưa kết luận Adam kém nói chung.
+3. **M-sigmoid — gradient biến mất:** gradient đầu/cuối 6,18×10⁻⁵, val 5,43%; cùng kiến trúc, ReLU đạt 80,36% và tanh 85,79%.
 
 ## 3. Cấu hình cuối và lỗi theo lớp
 
@@ -51,7 +53,7 @@ Kiểm tra tái lập một lần bằng đúng cấu hình/seed trên **PyTorch
 
 Ba lượt tốt nhất, không tính bản lặp final: **H 92,12%; G 91,89%; I 91,76%**. Ba lượt thấp nhất: **M-sigmoid 5,43%; A 44,57%; M 80,36%**.
 
-Lớp yếu nhất **40 — Roundabout mandatory**: precision **0,571**, recall **0,133**, F1 **0,216**; đúng **4/30** ảnh val, có **210** ảnh train. Nhầm nhiều nhất sang **42 — End of no passing (>3.5 t), 7 ảnh**, tiếp theo lớp 8 với 5 ảnh và lớp 10 với 4 ảnh. Chưa đủ bằng chứng quy lỗi riêng cho số mẫu hoặc chi tiết mũi tên. STOP: precision **0,989**, recall **0,978**. Xem [các cặp nhầm final](docs/assets/student/final-confusions.png).
+Lớp yếu nhất **40 — Roundabout mandatory**: precision **0,571**, recall **0,133**, F1 **0,216**; đúng **4/30** ảnh val, có **210** ảnh train. Nhầm nhiều nhất sang **42 — End of no passing (>3.5 t), 7 ảnh**, tiếp theo lớp 8 với 5 ảnh và lớp 10 với 4 ảnh. Chưa đủ bằng chứng quy lỗi riêng cho số mẫu hoặc chi tiết mũi tên. STOP: precision **0,989**, recall **0,978**. Xem các cặp nhầm final.
 
 ## 4. Điều tôi chưa chắc
 

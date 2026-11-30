@@ -14,47 +14,6 @@
 
 ---
 
-<!-- STUDENT_RESULTS_START -->
-## Bài nộp cá nhân — TaCongBinh
-
-**Mã số:** `2A202603628` · **Seed:** `836654663` · **Repo:** [BinhTa2004 / Day 16](https://github.com/BinhTa2004/K5-L3-Track4-DAY16-TaCongBinh-2A202603628-NeuralNetworkFoundation).
-
-| Nội dung | Kết quả đã kiểm tra |
-|---|---|
-| Validation accuracy của checkpoint | **92,12%** |
-| Macro-F1 trên validation | **90,09%** |
-| Kiến trúc | MLP `1812 → 512 → 256 → 43`, ReLU; **1.070.635 tham số** |
-| Huấn luyện | Chuẩn hoá; SGD, lr `0.01`, momentum `0.9`, batch `128`, `30` epoch; `seed_offset=0` |
-| Nhật ký | **18 lượt**, 18/18 có dự đoán; sai số tuyệt đối trung bình **2,12 điểm phần trăm** |
-| Dự đoán test | **12.630 dòng**, cột `index,label`; khớp toàn bộ suy luận từ `submission/model.pt` |
-| Tái lập cùng môi trường | Trọng số **khớp tuyệt đối**, sai khác lớn nhất **0**; cùng mean/std, seed và init hash |
-| Accuracy test | **Chưa biết** — không có nhãn test; 92,12% ở trên là accuracy validation |
-
-Chi tiết nằm trong **[REPORT.md](REPORT.md)**. [starter.ipynb](starter.ipynb) đã chạy và giữ output; [runs.csv](runs.csv) là nhật ký gốc. [model.pt](submission/model.pt), [config.json](submission/config.json) và [predictions.csv](submission/predictions.csv) đã có ở máy và cần được commit/push cùng bài làm.
-
-### Ba hình trình bày từ kết quả thực tế
-
-| A: underfit | E: overfit / lỗi quá tự tin | M-sigmoid: gradient biến mất |
-|---|---|---|
-| ![A: train và val còn thấp, cả hai loss còn giảm](docs/assets/student/A-underfit.png) | ![E: val loss 1,4714 → 9,2842](docs/assets/student/E-overfit.png) | ![M-sigmoid: gradient lớp đầu nhỏ hơn lớp cuối nhiều bậc](docs/assets/student/M-sigmoid-gradients.png) |
-
-### Trạng thái nộp bài
-
-- [x] Repo cá nhân đúng mẫu; `origin` trỏ repo cá nhân, `upstream` giữ repo lớp.
-- [x] Notebook có code, output và nhận xét; báo cáo có bảng thí nghiệm và ba hình.
-- [x] Final vượt 90% val, dùng đúng seed, dưới 2 triệu tham số.
-- [x] Checkpoint, cấu hình và dự đoán khớp nhau qua kiểm tra suy luận.
-- [x] Chạy kiểm tra tái lập đúng cấu hình đã lưu trên PyTorch `2.15.0+cpu`: toàn bộ trọng số khớp tuyệt đối.
-- [x] Dữ liệu GTSRB, `test_images.npz` và `.venv/` được Git bỏ qua.
-- [ ] Commit/push bản bài làm hoàn chỉnh và các hình mới; kiểm tra đủ tệp trên GitHub.
-- [ ] Gửi link vào kênh nhận bài, cấp quyền xem repo riêng tư theo hướng dẫn coach.
-- [ ] Hoàn thành trình bày/bảo vệ miệng; xác nhận hạn nộp của lớp.
-
-Mở bài trên máy bằng `start-lab.cmd`, hoặc chọn Python trong `.venv` khi mở notebook bằng IDE. Không cần huấn luyện lại chỉ để đọc báo cáo hoặc kiểm tra checkpoint. Tag `M` trong nhật ký chính là lượt ReLU sâu được gọi là “M-relu” trong lý do; bảng báo cáo đã ghi rõ quy ước này.
-<!-- STUDENT_RESULTS_END -->
-
----
-
 **Day 16 · Buổi 1 Track 4 · Bài nộp cá nhân.** Xem [hướng dẫn nộp bài](SUBMISSION.md).
 
 Xe tự hành phải biết ngay đó là biển STOP hay giới hạn tốc độ. Trong 120 phút bạn huấn luyện một **MLP** nhận biển báo **ngay trên laptop (CPU)**, vặn từng núm (learning rate, momentum, optimizer, batch, dropout…) và đọc ra điều chúng làm với đường cong loss, với từng ảnh đoán đúng/sai, với gradient của từng lớp.
@@ -158,7 +117,7 @@ Xem [hướng dẫn nộp Day 16](SUBMISSION.md) để đặt tên repo theo m�
 ## Bản đồ repo
 
 ```text
-starter.ipynb      bài làm đã chạy, giữ output         example.ipynb     bản mẫu ĐÃ CHẠY, có đủ hình
+starter.ipynb      notebook của bạn (trống)         example.ipynb     bản mẫu ĐÃ CHẠY, có đủ hình
 labkit/            data · features · model · train · viz · submit   (docstring Google-style)
 scripts/prepare_data.py      tải ảnh, chia train/val, tính HOG + màu
 check_setup.py     kiểm tra môi trường              data/  nguồn, link, trích dẫn, hướng từng bước
