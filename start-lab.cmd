@@ -15,6 +15,8 @@ if not exist "data\images.npz" (
 )
 set "JUPYTER_CONFIG_DIR=%CD%\.venv\jupyter-config"
 set "JUPYTER_RUNTIME_DIR=%CD%\.venv\jupyter-runtime"
+set "JUPYTER_PREFER_ENV_PATH=1"
+set "PATH=%CD%\.venv\Scripts;%PATH%"
 set "IPYTHONDIR=%CD%\.venv\ipython"
 set "MPLCONFIGDIR=%CD%\.venv\matplotlib"
 ".venv\Scripts\python.exe" -m jupyterlab starter.ipynb %*
